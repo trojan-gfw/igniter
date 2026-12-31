@@ -189,10 +189,10 @@ public class TrojanHelper {
 
     public static String RemoveAllEmoji(String str) {
         /*
-         * [\\p{L}\\p{M}\\p{N}\\p{P}\\p{Z}\\p{Cf}\\p{Cs}\\s] is a range representing
+         * [\\p{L}\\p{M}\\p{N}\\p{P}\\p{Z}\\p{Cf}\\p{Cs}\\s=] is a range representing
          * all numeric (\\p{N}), letter (\\p{L}), mark (\\p{M}), punctuation (\\p{P}),
          * whitespace/separator (\\p{Z}), other formatting (\\p{Cf}) and other characters
-         * above U+FFFF in Unicode (\\p{Cs}), and newline (\\s) characters.
+         * above U+FFFF in Unicode (\\p{Cs}), newline (\\s) characters and equals signs.
          * \\p{L} specifically includes the characters from other alphabets
          * such as Cyrillic, Latin, Kanji, etc.
          */
@@ -200,7 +200,7 @@ public class TrojanHelper {
             // do nothing
             return str;
         }
-        String characterFilter = "[^\\p{L}\\p{M}\\p{N}\\p{P}\\p{Z}\\p{Cf}\\p{Cs}\\s]";
+        String characterFilter = "[^\\p{L}\\p{M}\\p{N}\\p{P}\\p{Z}\\p{Cf}\\p{Cs}\\s=]";
         return str.replaceAll(characterFilter,"");
     }
 }
